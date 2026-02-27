@@ -1,0 +1,16 @@
+[project]
+name = "backend-core-implementations"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "bcrypt<4.0",
+    "fastapi>=0.133.1",
+    "passlib[bcrypt]>=1.7.4",
+    "psycopg2-binary>=2.9.11",
+    "python-dotenv>=1.2.1",
+    "redis>=7.2.1",
+    "sqlmodel>=0.0.37",
+    "uvicorn>=0.41.0",
+]
