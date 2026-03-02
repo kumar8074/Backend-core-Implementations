@@ -77,11 +77,18 @@ def login(user: UserLogin, db: db_depndency, response: Response):
         raise HTTPException(status_code=401, detail="Invalid username or password")
     
     session_id = str(uuid.uuid4())
+    session_key = f"session:{session_id}"
+    
     redis_client.setex(
-        f"session:{session_id}", 
+        session_key,
         SESSION_TTL, 
         json.dumps({"user_id": db_user.id})
     )
+    
+    # Reverse index: Track all sessions belonging to this user
+    redis_client.sadd(f"user_sessions:{db_user.id}", session_key)
+    redis_client.expire(f"user_sessions:{db_user.id}", SESSION_TTL)
+    
     response.set_cookie(
         key="session_id", 
         value=session_id, 
